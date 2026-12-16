@@ -10,7 +10,7 @@
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
-| @LOGIN_API | API | <nom prénom> |
+| @azaanshafi75 | API | Azaan SHAFI |
 
 ### Rôle 2 — Worker
 
