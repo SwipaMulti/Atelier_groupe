@@ -1,6 +1,6 @@
 # 👥 Équipe
 
-**Nom de l'équipe** : NOM_EQUIPE
+**Nom de l'équipe** : gravops
 
 **Dépôt** : https://github.com/SwipaMulti/Atelier_groupe
 
