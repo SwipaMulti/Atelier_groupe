@@ -28,7 +28,8 @@ Publié **après** l'écriture S3 puis l'item `PENDING`. Corps du message = JSON
   "job_id": "3f2b8c1e-6a4d-4e0b-9a7f-2c1d5e8b9a10",
   "bucket": "uploads",
   "key": "3f2b8c1e-6a4d-4e0b-9a7f-2c1d5e8b9a10/rapport.txt",
-  "filename": "rapport.txt"
+  "filename": "rapport.txt",
+  "submitted_at": "2026-12-16T16:25:44Z"
 }
 ```
 
@@ -37,7 +38,8 @@ Publié **après** l'écriture S3 puis l'item `PENDING`. Corps du message = JSON
 | `job_id` | string (UUID v4) | oui | identique à la clé DynamoDB |
 | `bucket` | string | oui | `uploads` |
 | `key` | string | oui | clé S3 exacte de l'objet |
-| `filename` | string | oui | nom nettoyé, recopié dans l'item `DONE` |
+| `filename` | string | non | nom nettoyé ; s'il est absent, le worker prend la fin de `key` |
+| `submitted_at` | string (ISO 8601 UTC) | oui | date du dépôt, recopiée par le worker dans l'item final |
 
 Un message qui n'est pas du JSON valide, ou à qui il manque `job_id`, `bucket` ou `key`, est **illisible** (voir « Gestion des erreurs »).
 
@@ -48,15 +50,15 @@ Un message qui n'est pas du JSON valide, ou à qui il manque `job_id`, `bucket` 
 | `job_id` | S | API | clé de partition (UUID v4) |
 | `status` | S | API puis worker | valeurs possibles : `PENDING`, `DONE`, `FAILED` |
 | `filename` | S | API (worker le réécrit) | nom nettoyé du fichier |
-| `submitted_at` | S | API | date ISO 8601 UTC du dépôt |
+| `submitted_at` | S | API (worker la recopie) | date ISO 8601 UTC du dépôt |
 | `lines` | N | worker (`DONE`) | `len(text.splitlines())` |
 | `words` | N | worker (`DONE`) | `len(text.split())` |
 | `bytes` | N | worker (`DONE`) | `len(data)` en octets |
 | `sha256` | S | worker (`DONE`) | empreinte hexadécimale minuscule (64 caractères) |
 | `processed_at` | S | worker (`DONE` / `FAILED`) | date ISO 8601 UTC de fin de traitement |
-| `error` | S | worker (`FAILED`) | message court, ex. `fichier absent de S3` |
+| `error` | S | worker (`FAILED`) | message court, ex. `objet introuvable dans S3` (doit contenir « introuvable ») |
 
-Le worker écrit l'item **complet** (`put_item`) avec `job_id` et `filename` repris du message ; il n'a pas besoin de recopier `submitted_at`. L'API convertit les `Decimal` en entiers (`to_json`) avant de répondre.
+Le worker écrit l'item **complet** (`put_item`) avec `job_id` et `filename` repris du message ; il recopie aussi `submitted_at` depuis le message (s'il est présent), sinon `put_item` effacerait la date de dépôt. L'API convertit les `Decimal` en entiers (`to_json`) avant de répondre.
 
 ## API HTTP (port 8000)
 
