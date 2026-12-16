@@ -16,7 +16,7 @@
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
-| @LOGIN_WORKER | Worker | <nom prénom> |
+| @touraysalimou68-byte | Worker | Salimou TOURAY |
 
 ### Rôle 3 — Plateforme
 
