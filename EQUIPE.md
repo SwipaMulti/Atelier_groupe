@@ -22,7 +22,7 @@
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
-| @LOGIN_INFRA | Plateforme | <nom prénom> |
+| @HENRI-IPH | Plateforme | Prince Henri Ikonga |
 
 ### Rôle 4 — CI & Ops
 
